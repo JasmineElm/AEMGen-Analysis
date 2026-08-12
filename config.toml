@@ -1,0 +1,45 @@
+# AEMGen configuration file
+# Paths are relative to the repository root by default.
+
+# Path to the potato SQLite DB used by --potatodb when exporting results
+potato_db = "output/analysis_results.db"
+
+# If true, enable basic-pitch analysis by default. CLI --basic-pitch will override.
+enable_basic_pitch = false
+
+# If true, automatically export analysis results to the potato DB when running the analyzer
+export_to_potato_db = true
+
+# Default mode for potato DB exports: 'full' or 'summary'
+potatodb_mode = "full"
+
+# Dedupe tolerances used when merging events (seconds, semitones)
+dedupe_time_tol = 0.03
+dedupe_midi_tol = 0
+
+# Analysis resolution settings
+use_musical_resolution = true
+musical_resolution = "1/16"
+
+# The analysis database also serves as the resume/high-water-mark state.
+# The most recent successful analysis row is used by analysis_pipeline.py.
+
+# Complexity metric default weights (same keys used by compute_complexity_metric)
+[complexity_weights]
+bpm = 0.20
+heterogeneity = 0.20
+polyphony = 0.20
+melody = 0.20
+density = 0.10
+dynamics = 0.10
+
+# Source track discovery settings
+[source_tracks]
+max_rank = 1000
+# durations in seconds - used when the duration is missng in the source database.
+min_duration = 30
+max_duration = 1200
+search_results = 8
+source_database = "sources/IDM_Corpus.sqlite3"
+download_dir = "downloads"
+download_archive = "downloads/.downloaded.txt"
